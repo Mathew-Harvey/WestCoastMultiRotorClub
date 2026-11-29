@@ -19,6 +19,16 @@ set or clear `data-track-name` too. If the board is down, the card keeps the nam
 and facts written in the markup, and the hero tile keeps its gates and field size,
 so update those as well when you change the id.
 
+The two pictures are the board's: the share card and the thumbnail, drawn by the
+browser that publishes the track. If the board has none (a 404, which is what an
+official track has until an admin adds them), `hero.js` shows `webfpv-badge.png`
+in their place. To give a track its pictures, from a checkout of the simulator
+on a machine whose browser can reach the board:
+
+    BOARD_ADMIN_TOKEN=... node scripts/boardcards.js --board https://webfpv.org/board --only trk-...
+
+The page picks them up on its own once they exist.
+
 ## Files in use
 
     webfpv-badge.png          the round WEBFPV badge, 240x240, transparent. The nav's

@@ -6,7 +6,8 @@
  *   2. Mark the next round on the hero's series calendar, from the events calendar.
  *   3. Open the replay tiles in the site's own video player.
  *   4. Open the photo tiles in the gallery's own viewer, inside their album.
- *   5. Fill this round's WebFPV track with live numbers from WebFPV's board.
+ *   5. Fill this round's WebFPV track with live numbers from WebFPV's board,
+ *      and stand the WebFPV badge in for a picture the board has not drawn yet.
  *
  * Every job degrades on its own. With no JS the replays are YouTube links, the
  * photos are links to the full-size files, the next round is the one marked in
@@ -16,6 +17,29 @@
     'use strict';
 
     const hero = document.getElementById('hero');
+
+    /* ------------------------------------------- the board's missing pictures */
+
+    /*
+     * The hero tile's thumbnail and the sim band's card are WebFPV's own pictures
+     * of the track, drawn by the browser that publishes it. A track the board has
+     * no picture for answers 404: an official track takes its pictures from an
+     * admin only, so one marked official before they were drawn has none until an
+     * admin adds them. A broken image at the top of the home page reads worse than
+     * a plain one, so the WebFPV badge stands in. There is nothing to undo later:
+     * once the board has the pictures they load, and this never runs. Attached
+     * here rather than on DOMContentLoaded, and checked once, because a 404 can
+     * land before either.
+     */
+    document.querySelectorAll('img[data-track-thumb], img[data-track-card]').forEach((img) => {
+        const standIn = () => {
+            if (img.dataset.standIn) return;
+            img.dataset.standIn = 'badge';
+            img.src = './assets/webfpv/webfpv-badge.png';
+        };
+        img.addEventListener('error', standIn);
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) standIn();
+    });
 
     /* ----------------------------------------------------------- header state */
 

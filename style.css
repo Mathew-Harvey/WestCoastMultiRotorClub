@@ -549,6 +549,12 @@ header {
     background: #0d2137;
 }
 
+/* The WebFPV badge standing in for a thumbnail the board has not drawn (hero.js). */
+.wrap-track img[data-stand-in] {
+    object-fit: contain;
+    padding: 8px;
+}
+
 .wrap-track > span {
     display: flex;
     flex-direction: column;
@@ -1073,6 +1079,13 @@ header {
     width: 100%;
     aspect-ratio: 1200 / 630;
     object-fit: cover;
+}
+
+/* The badge in place of a share card the board has not drawn (hero.js). */
+.webfpv-card-media img[data-stand-in] {
+    object-fit: contain;
+    padding: 18%;
+    background: #0b1620;
 }
 
 .webfpv-card-media:hover img {
