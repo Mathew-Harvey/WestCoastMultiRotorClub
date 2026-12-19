@@ -2087,6 +2087,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const videoDatabase = [
         {
+            id: 'Dtv-Ogqpr7U',
+            title: 'FlyIQ Summer 2026/27 Heat 3',
+            date: 'December 13, 2026',
+            description: 'Round 3 of the FlyIQ Summer Series 2026/27: live racing.',
+            series: '2026-27-summer'
+        },
+        {
             id: 'YqHk3_yRfac',
             title: 'FlyIQ Summer 2026/27 Heat 2A',
             date: 'November 29, 2026',
